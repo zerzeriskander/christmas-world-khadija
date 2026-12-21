@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a31">
+  <title>A Little Christmas World for Khadija</title>
+  <style>
+    :root {
+      --night: #101a31;
+      --deep: #172744;
+      --ice: #eaf5ff;
+      --muted: #b9cce0;
+      --gold: #ffd98a;
+      --blue: #9bd8f5;
+      --glass: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      color: var(--ice); font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(74,124,173,.35), transparent 55%),
+        linear-gradient(160deg, #0c1529, #172947 55%, #0c172b);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.4;
+      background-image: radial-gradient(2px 2px at 20% 30%, white 50%, transparent 55%),
+        radial-gradient(1px 1px at 70% 18%, white 50%, transparent 55%),
+        radial-gradient(2px 2px at 85% 65%, white 50%, transparent 55%),
+        radial-gradient(1px 1px at 38% 78%, white 50%, transparent 55%);
+      background-size: 230px 210px, 190px 230px, 270px 260px, 220px 240px;
+    }
+    .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+    .flake { position:absolute; top:-15px; color:#fff; opacity:.8; animation: fall linear infinite; }
+    @keyframes fall { to { transform:translate3d(35px,110vh,0) rotate(360deg); } }
+    main { width:min(920px, 92vw); margin:auto; padding:42px 0 64px; position:relative; z-index:1; }
+    header { text-align:center; margin-bottom:28px; }
+    .eyebrow { color:var(--gold); letter-spacing:.24em; text-transform:uppercase; font: 11px Arial,sans-serif; }
+    h1 { font-size:clamp(34px,7vw,62px); font-weight:normal; margin:12px 0; line-height:1.05; }
+    h1 span { color:var(--gold); font-style:italic; }
+    .intro { max-width:600px; margin:0 auto; color:var(--muted); font:16px/1.7 Arial,sans-serif; }
+    .scene {
+      margin:28px auto; max-width:650px; min-height:300px; padding:30px 20px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; border:1px solid rgba(220,240,255,.18); border-radius:28px;
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+      box-shadow:0 25px 80px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+    }
+    .snowglobe { width:180px; height:180px; border-radius:50%; position:relative; display:grid; place-items:center;
+      background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),rgba(142,201,235,.12) 45%,rgba(28,55,88,.65));
+      border:5px solid rgba(220,243,255,.7); box-shadow:inset -12px -15px 30px rgba(0,0,0,.25),0 0 40px rgba(142,210,255,.18); }
+    .globe::after { content:""; position:absolute; width:115px;height:18px;bottom:-20px;border-radius:50%;background:#9ab8ce;box-shadow:0 5px 0 #536f8a; }
+    .globe-tree { font-size:88px; filter:drop-shadow(0 0 12px rgba(255,220,145,.5)); animation:sway 3s ease-in-out infinite; }
+    @keyframes sway { 50% { transform:rotate(3deg) translateY(-3px); } }
+    .scene h2 { font-weight:normal; font-size:26px; margin:28px 0 8px; }
+    .scene p { color:var(--muted); font:15px/1.65 Arial,sans-serif; max-width:510px; margin:0 auto 18px; }
+    button {
+      border:0; border-radius:999px; padding:13px 22px; cursor:pointer;
+      color:#15233a; background:linear-gradient(135deg,#ffe7ad,#e9c56f);
+      font: bold 13px Arial,sans-serif; letter-spacing:.04em; transition:transform .2s,filter .2s;
+    }
+    button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    button:focus-visible { outline:3px solid white; outline-offset:4px; }
+    .gifts { display:none; grid-template-columns:repeat(3,1fr); gap:15px; margin:24px 0; }
+    .gift {
+      min-height:205px; padding:20px 12px; border-radius:22px; cursor:pointer; text-align:center;
+      border:1px solid rgba(225,242,255,.17); background:var(--glass); color:var(--ice);
+      font-family:Georgia,serif; transition:transform .2s,border-color .2s,background .2s;
+    }
+    .gift:hover { transform:translateY(-5px); border-color:rgba(255,217,138,.7); background:rgba(255,255,255,.13); }
+    .gift .emoji { display:block; font-size:58px; margin:8px 0 15px; }
+    .gift strong { display:block; font-size:18px; font-weight:normal; }
+    .gift small { display:block; color:var(--muted); font:12px Arial,sans-serif; margin-top:8px; }
+    .message { display:none; max-width:650px; margin:20px auto; padding:28px; border-radius:22px;
+      text-align:center; background:rgba(5,13,27,.55); border:1px solid rgba(255,255,255,.15); }
+    .message .big { font-size:58px; display:block; margin-bottom:12px; }
+    .message h3 { font-size:25px; font-weight:normal; margin:0 0 12px; color:var(--gold); }
+    .message p { font:16px/1.8 Arial,sans-serif; color:var(--ice); margin:0 auto 18px; }
+    .final { display:none; text-align:center; margin:35px auto 0; padding:30px 20px; }
+    .stars { font-size:34px; letter-spacing:10px; color:var(--gold); animation:twinkle 1.5s infinite alternate; }
+    @keyframes twinkle { to { opacity:.45; transform:scale(1.04); } }
+    .final h2 { font-size:clamp(28px,5vw,42px); font-weight:normal; color:var(--gold); }
+    .final p { max-width:620px; margin:0 auto; color:var(--ice); font:16px/1.9 Arial,sans-serif; }
+    .tiny { color:#91a9c2; font:11px Arial,sans-serif; text-align:center; margin-top:35px; }
+    @media(max-width:620px) {
+      main { padding-top:30px; }
+      .scene { min-height:270px; padding:25px 15px; }
+      .gifts { grid-template-columns:1fr; }
+      .gift { min-height:145px; display:flex; align-items:center; text-align:left; gap:18px; padding:12px 20px; }
+      .gift .emoji { font-size:48px; margin:0; width:62px; text-align:center; }
+      .gift small { margin-top:5px; }
+      .message { padding:23px 18px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div class="eyebrow">A little winter surprise</div>
+      <h1>A Little Christmas <span>World</span></h1>
+      <p class="intro">A tiny place full of snow, lights and good wishes — made especially for Khadija.</p>
+    </header>
+
+    <section class="scene" id="welcome">
+      <div class="snowglobe"><div class="globe-tree">🎄</div></div>
+      <h2>Ready for a little Christmas magic?</h2>
+      <p>Give the snow globe a little shake and discover three small surprises waiting inside.</p>
+      <button id="startBtn">LET IT SNOW</button>
+    </section>
+
+    <section class="gifts" id="gifts" aria-label="Three Christmas surprises">
+      <button class="gift" data-gift="tree"><span class="emoji">🎄</span><span><strong>The Little Tree</strong><small>A little light for your days</small></span></button>
+      <button class="gift" data-gift="snow"><span class="emoji">❄️</span><span><strong>The Snowfall</strong><small>A wish for the year ahead</small></span></button>
+      <button class="gift" data-gift="snowman"><span class="emoji">☃️</span><span><strong>The Snowman</strong><small>A reminder to keep smiling</small></span></button>
+    </section>
+
+    <section class="message" id="message" aria-live="polite">
+      <span class="big" id="messageEmoji"></span>
+      <h3 id="messageTitle"></h3>
+      <p id="messageText"></p>
+      <button id="backBtn">BACK TO THE GIFTS</button>
+    </section>
+
+    <section class="final" id="final">
+      <div class="stars">✦ ✧ ✦ ✧ ✦</div>
+      <h2>Merry Christmas, Khadija!</h2>
+      <p>Thank you for being there, for listening, and for making some days a little easier just by being yourself. I hope 2026 brings you peace, good health, laughter and countless reasons to smile. And whenever life feels a little heavy, remember that you can count on me too. Wishing you all the kindness and happiness you truly deserve.</p>
+      <div class="stars" style="margin-top:22px">✧ ✦ ✧</div>
+    </section>
+    <div class="tiny">Made with friendship, winter magic and warm wishes.</div>
+  </main>
+
+  <script>
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 48; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake'; f.textContent = Math.random() > .5 ? '❄' : '·';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.fontSize = (8 + Math.random() * 13) + 'px';
+      f.style.animationDuration = (7 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(f);
+    }
+
+    const messages = {
+      tree: {
+        emoji: '🎄✨', title: 'A little light',
+        text: 'Thank you for being present and for the kindness you bring. I hope your days are filled with people and moments that make your world brighter.'
+      },
+      snow: {
+        emoji: '❄️🌨️', title: 'A fresh beginning',
+        text: 'May 2026 bring you peaceful days, lovely surprises, new opportunities and memories that make you smile long after they happen.'
+      },
+      snowman: {
+        emoji: '☃️🧣', title: 'A friendly reminder',
+        text: 'Keep being wonderfully you — and do not forget to laugh, even when the weather gets cold. And remember: you can count on me whenever you need a friend.'
+      }
+    };
+    let opened = new Set();
+    const gifts = document.getElementById('gifts');
+    const message = document.getElementById('message');
+    const final = document.getElementById('final');
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      document.getElementById('welcome').style.display = 'none';
+      gifts.style.display = 'grid';
+      gifts.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    document.querySelectorAll('.gift').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = messages[btn.dataset.gift];
+        opened.add(btn.dataset.gift);
+        document.getElementById('messageEmoji').textContent = item.emoji;
+        document.getElementById('messageTitle').textContent = item.title;
+        document.getElementById('messageText').textContent = item.text;
+        gifts.style.display = 'none';
+        message.style.display = 'block';
+        message.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      message.style.display = 'none';
+      gifts.style.display = 'grid';
+      if (opened.size === 3) {
+        final.style.display = 'block';
+        final.scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        gifts.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    });
+  </script>
+</body>
+</html>
